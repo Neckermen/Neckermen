@@ -17,8 +17,8 @@ Registro o que testei, como reproduzir e onde a ideia não funcionou. O acervo r
 ## Trilha de contribuições
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-trail-dark.svg">
-  <img src="assets/contribution-trail-light.svg" alt="Pistoleiro em pixel art acerta células dos dias ativos do calendário público de Neckermen.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-trail-dark.svg?v=panorama">
+  <img src="assets/contribution-trail-light.svg?v=panorama" alt="Pistoleiro em pixel art acerta células dos dias ativos do calendário público de Neckermen.">
 </picture>
 
 <sub>Uma cópia animada dos dias e cores do calendário público. A grade original do GitHub continua abaixo.</sub>
