@@ -40,6 +40,40 @@ def parse(html):
         raise ValueError("incomplete calendar; refusing to replace the published SVG")
     return cells, dates[0], dates[-1]
 
+def landscape_png(dark):
+    """Return a compact pixel-art panorama as a real, self-contained PNG."""
+    import base64
+    import math
+    import struct
+    import zlib
+
+    w, h = 416, 82
+    colors = ((31,25,56),(134,75,106),(93,60,110),(165,99,135),(217,143,151)) if dark else (
+        (241,196,184),(255,226,180),(194,140,160),(230,176,174),(255,241,216))
+    sky_top, sky_bottom, far, near, cloud = colors
+    rows = bytearray()
+    for y in range(h):
+        rows.append(0)
+        for x in range(w):
+            mix = min(1,y/59)
+            c = tuple(round(a*(1-mix)+b*mix) for a,b in zip(sky_top,sky_bottom))
+            # Dithered cloud streaks behind the mesas; the contours stay pixel-sharp.
+            for cx,cy,rx,ry in ((49,29,23,3),(115,35,29,4),(198,25,41,3),(270,33,29,4),(346,28,31,4),(401,36,24,3)):
+                if ((x-cx)/rx)**2+((y-cy)/ry)**2 < 1 and (y<cy+1 or (x+y)%4!=0):
+                    c = cloud
+                    break
+            wave = 57 + round(6*math.sin(x/18) + 5*math.sin(x/10.5) + 3*math.cos(x/6.5))
+            plateau = 66 + round(5*math.sin(x/21)+4*math.cos(x/13))
+            if y >= wave:
+                c = far if y!=wave or (x+y)%3 else near
+            if y>=plateau:
+                c = near if ((x*5+y*3)%31)>1 else far
+            rows.extend(c)
+    def chunk(kind, payload):
+        return struct.pack(">I",len(payload))+kind+payload+struct.pack(">I",zlib.crc32(kind+payload))
+    png = b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",w,h,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(rows,9))+chunk(b"IEND",b"")
+    return base64.b64encode(png).decode("ascii")
+
 def render(cells, first, last, palette):
     bg, edge, muted, *rest = palette
     levels, amber, coat, scarf, face = rest[:5], *rest[5:]
@@ -48,6 +82,8 @@ def render(cells, first, last, palette):
         ("#241d40","#483051","#493251","#28233e","#141127","#efb463","#83f8ab")
         if dark else ("#f5d5b4","#f9e6d3","#dbaaab","#f0c5a6","#322338","#fac580","#d7ffe4")
     )
+    projectile = "#9ee6ff" if dark else "#205ca5"
+    raster = landscape_png(dark)
     cols = max(c for c,r in cells)+1
     width, height = 60 + 16*cols, 282
     base = 244
@@ -117,6 +153,7 @@ def render(cells, first, last, palette):
         f'<clipPath id="frame"><rect x="1" y="1" width="{width-2}" height="{height-2}" rx="14"/></clipPath></defs>',
         '<style>@media (prefers-reduced-motion: reduce) { .motion { display:none } }</style>',
         '<g clip-path="url(#frame)">',rect(0,0,width,height,'url(#sky)'),
+        f'<image class="motion" x="-10" y="142" width="{width+30}" height="111" preserveAspectRatio="none" image-rendering="pixelated" opacity=".85" href="data:image/png;base64,{raster}"><animate attributeName="x" values="-10;-23;-10" dur="18s" repeatCount="indefinite"/></image>',
         '<circle cx="179" cy="197" r="64" fill="url(#sun)" opacity=".86"/>',
         path("M0 220h43l24-26h27l23 19h56l24-25h48l26 21h59l18-17h25l29 31h81l29-29h45l32 24h67l31-34h49l37 28h53l35-18h44v91H0z",ridge),
         path("M0 237h42l32-18h46l29 16h89l39-19h34l24 17h112l35-14h47l31 14h97l35-19h37l27 19h100v56H0z",sand),
@@ -157,8 +194,8 @@ def render(cells, first, last, palette):
         el.append(f'<g class="motion" opacity="0">'+gate(t,-.005,.025,.067,.142)
             +path(f"M{sx-5} {sy}h10m-5-5v10m-3-8 6 6m0-6-6 6","none",f'stroke="{amber}" stroke-width="2"')+'</g>')
         el.append(f'<g class="motion" opacity="0">'+gate(t,.045,.094,.21,.29)
-            +f'<path d="M{sx} {sy}L{x} {y}" stroke="{amber}" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>'
-            +f'<circle r="2.4" fill="{amber}">'+timed('animateTransform','attributeName="transform" type="translate"',[f"{sx} {sy}",f"{sx} {sy}",f"{x} {y}",f"{x} {y}"],[0,t+.06,t+.23,total])+'</circle></g>')
+            +f'<path d="M{sx} {sy}L{x} {y}" stroke="{projectile}" stroke-width="1.65" stroke-linecap="round" opacity=".72"/>'
+            +f'<circle r="2.6" fill="{projectile}">'+timed('animateTransform','attributeName="transform" type="translate"',[f"{sx} {sy}",f"{sx} {sy}",f"{x} {y}",f"{x} {y}"],[0,t+.06,t+.23,total])+'</circle></g>')
         el.append(f'<g class="motion" transform="translate({x} {y})" opacity="0">'+gate(t,.17,.22,.34,.53)
             +path("M0-13V-7M0 7v6m-13-13h6m14 0h6m-22-9 4 4m10 10 4 4m-18 0 4-4m10-10 4-4","none",f'stroke="{moss}" stroke-width="1.7" stroke-linecap="round"')
             +f'<circle r="4" fill="{amber}"/></g>')
