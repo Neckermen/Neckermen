@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="132" viewBox="0 0 416 132" role="img" aria-label="Bastidores do perfil">
+ <rect x="1" y="1" width="414" height="130" rx="13" fill="#211b2d" stroke="#6d5369"/>
+ <path d="M20 100h376" stroke="#514056"/>
+ <rect x="20" y="21" width="48" height="48" rx="8" fill="#32273d" stroke="#6d5369"/>
+ <path d="m39 38-7 7 7 7m10-14 7 7-7 7m-3-17-4 20" fill="none" stroke="#72edcc" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+ <text x="84" y="37" fill="#72edcc" font-family="monospace" font-size="11" letter-spacing="1.25">02 / CÓDIGO</text>
+ <text x="84" y="63" fill="#fff1df" font-family="system-ui,sans-serif" font-size="23" font-weight="730">Bastidores do perfil</text>
+ <text x="20" y="88" fill="#d2bec9" font-family="system-ui,sans-serif" font-size="14">Arte em SVG e código que gera a animação.</text>
+ <text x="20" y="119" fill="#d2bec9" font-family="monospace" font-size="10" letter-spacing="1">ABRIR / OPEN</text>
+ <path d="M383 115h12m-5-5 5 5-5 5" stroke="#72edcc" stroke-width="1.5" fill="none"/>
+</svg>
