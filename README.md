@@ -1,4 +1,8 @@
-![Neckermen: pesquisa independente / independent research](assets/profile.svg)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/profile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/research-flow-dark.svg">
+  <img src="assets/research-flow-light.svg" alt="Neckermen Research: da pergunta ao acervo, passando por experimento e evidência.">
+</picture>
 
 # Neckermen
 

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="263" viewBox="0 0 900 263" role="img" aria-labelledby="title desc">
+<title id="title">Neckermen Research</title>
+<desc id="desc">Da pergunta ao acervo. Um sinal percorre quatro etapas da pesquisa: pergunta, experimento, evidência e arquivo.</desc>
+<defs>
+ <linearGradient id="signal"><stop stop-color="#b8a5fa"/><stop offset="1" stop-color="#79efd1"/></linearGradient>
+ <pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M19 0H0V19" fill="none" stroke="#405371" stroke-opacity=".23"/></pattern>
+</defs>
+<style>@media (prefers-reduced-motion: reduce) { .motion { display: none } }</style>
+<rect x="1" y="1" width="898" height="261" rx="18" fill="#0d1428" stroke="#405371"/>
+<rect x="15" y="12" width="870" height="239" rx="10" fill="url(#grid)"/>
+<g font-family="system-ui,sans-serif">
+ <text x="34" y="47" fill="#f1f5ff" font-weight="750" font-size="36">Neckermen Research</text>
+ <text x="35" y="73" fill="#afbfdf" font-size="15">Da pergunta ao acervo / From question to archive</text>
+ <g transform="translate(128 135)">
+ <rect x="-95" y="-30" width="190" height="119" rx="13" fill="#17233c" stroke="#405371"/>
+ <rect class="motion" x="-95" y="-30" width="190" height="119" rx="13" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0"><animate attributeName="opacity" values=".85;.85;0;0;.85" keyTimes="0;.15;.21;.98;1" dur="8s" repeatCount="indefinite"/></rect>
+ <circle cx="0" cy="2" r="21" fill="none" stroke="#405371"/>
+ <path d="M-8 -6C-8 -16 9 -16 9 -6C9 0 0 0 0 6M0 12v1" stroke="#79efd1" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="0" y="49" text-anchor="middle" fill="#f1f5ff" font-size="20" font-weight="650">Pergunta</text>
+ <text x="0" y="69" text-anchor="middle" fill="#afbfdf" font-family="monospace" font-size="11" letter-spacing="1.5">QUESTION</text>
+</g>
+<g transform="translate(343 135)">
+ <rect x="-95" y="-30" width="190" height="119" rx="13" fill="#17233c" stroke="#405371"/>
+ <rect class="motion" x="-95" y="-30" width="190" height="119" rx="13" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0;.85;.85;0;0" keyTimes="0;0.18;0.22;0.37;0.43;1" dur="8s" repeatCount="indefinite"/></rect>
+ <circle cx="0" cy="2" r="21" fill="none" stroke="#405371"/>
+ <path d="M-5 -13H5M-3 -13V-4L-12 10Q-13 13-9 13H9Q13 13 12 10L3-4V-13M-8 5H8" stroke="#79efd1" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="0" y="49" text-anchor="middle" fill="#f1f5ff" font-size="20" font-weight="650">Experimento</text>
+ <text x="0" y="69" text-anchor="middle" fill="#afbfdf" font-family="monospace" font-size="11" letter-spacing="1.5">EXPERIMENT</text>
+</g>
+<g transform="translate(558 135)">
+ <rect x="-95" y="-30" width="190" height="119" rx="13" fill="#17233c" stroke="#405371"/>
+ <rect class="motion" x="-95" y="-30" width="190" height="119" rx="13" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0;.85;.85;0;0" keyTimes="0;0.4;0.44;0.59;0.65;1" dur="8s" repeatCount="indefinite"/></rect>
+ <circle cx="0" cy="2" r="21" fill="none" stroke="#405371"/>
+ <path d="M-12 12V-12M-12 12H13M-8 5L-2 0L3 3L12-8" stroke="#79efd1" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="0" y="49" text-anchor="middle" fill="#f1f5ff" font-size="20" font-weight="650">Evidência</text>
+ <text x="0" y="69" text-anchor="middle" fill="#afbfdf" font-family="monospace" font-size="11" letter-spacing="1.5">EVIDENCE</text>
+</g>
+<g transform="translate(773 135)">
+ <rect x="-95" y="-30" width="190" height="119" rx="13" fill="#17233c" stroke="#405371"/>
+ <rect class="motion" x="-95" y="-30" width="190" height="119" rx="13" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0;.85;.85;0;0" keyTimes="0;0.62;0.66;0.81;0.87;1" dur="8s" repeatCount="indefinite"/></rect>
+ <circle cx="0" cy="2" r="21" fill="none" stroke="#405371"/>
+ <path d="M-11 -8H11V13H-11ZM-13 -13H13V-8H-13ZM-4 -1H4" stroke="#79efd1" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="0" y="49" text-anchor="middle" fill="#f1f5ff" font-size="20" font-weight="650">Acervo</text>
+ <text x="0" y="69" text-anchor="middle" fill="#afbfdf" font-family="monospace" font-size="11" letter-spacing="1.5">ARCHIVE</text>
+</g>
+</g>
+<path d="M128 92H773 M128 92v13 M343 92v13 M558 92v13 M773 92v13" fill="none" stroke="#405371"/>
+<circle cx="128" cy="92" r="3" fill="#b8a5fa"/><circle cx="343" cy="92" r="3" fill="#b8a5fa"/><circle cx="558" cy="92" r="3" fill="#b8a5fa"/><circle cx="773" cy="92" r="3" fill="#b8a5fa"/>
+<g class="motion" opacity="1">
+ <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.87;.95;.985;1" dur="8s" repeatCount="indefinite"/>
+ <circle cy="92" cx="128" r="6" fill="#79efd1">
+  <animate attributeName="cx" values="128;128;343;343;558;558;773;773" keyTimes="0;.13;.22;.35;.44;.57;.66;1" dur="8s" repeatCount="indefinite"/>
+ </circle>
+</g>
+<text x="35" y="247" font-family="monospace" font-size="11" letter-spacing="1.05" fill="#afbfdf">MATEMÁTICA  /  ALGORITMOS  /  CIÊNCIA DA COMPUTAÇÃO</text>
+</svg>
