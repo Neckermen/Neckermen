@@ -1,10 +1,3 @@
-<picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/frontier-dusk-still.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/frontier-dawn-still.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/frontier-dusk.svg">
-  <img src="assets/frontier-dawn.svg" alt="Commit Frontier: um pistoleiro de pixel art acerta células da trilha de commits do acervo.">
-</picture>
-
 # Neckermen
 
 Pesquisa independente em **matemática, algoritmos e ciência da computação**. Publico o que testei, como conferir e onde a hipótese não se sustentou.
@@ -19,5 +12,3 @@ Pesquisa independente em **matemática, algoritmos e ciência da computação**.
 [Autoria e citação](https://github.com/Neckermen/Neckermen-Research/blob/main/AUTHORS.pt-BR.md) · [Como contribuir](https://github.com/Neckermen/Neckermen-Research/blob/main/CONTRIBUTING.pt-BR.md)
 
 **In English:** Independent research in mathematics, algorithms, and computer science. [Browse studies](https://github.com/Neckermen/Neckermen-Research), [join a discussion](https://github.com/Neckermen/Neckermen-Research/discussions), or [cite the archive](https://github.com/Neckermen/Neckermen-Research/blob/main/AUTHORS.md).
-
-<sub>A trilha usa seis commits públicos do acervo. As posições são ilustrativas; não representam o calendário de contribuições.</sub>
