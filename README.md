@@ -1,16 +1,14 @@
-## Hi there 👋
+![Neckermen — pesquisa independente](assets/profile.svg)
 
-<!--
-**Neckermen/Neckermen** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+# Neckermen
 
-Here are some ideas to get you started:
+Pesquisa independente em algoritmos e compactação sem perdas. Publico protótipos, medições e os casos em que a ideia não superou a referência.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+| Comece por aqui | O que você encontra |
+|---|---|
+| [Neckermen Research](https://github.com/Neckermen/Neckermen-Research/blob/main/README.pt-BR.md) | Índice dos estudos públicos, em português |
+| [Resultados de compactação](https://github.com/Neckermen/Neckermen-Research/blob/main/compression/README.pt-BR.md) | BSL e BSA em comparação com Zstandard, XZ e FLAC |
+| [Primeiro experimento](https://github.com/Neckermen/Neckermen-Research/blob/main/guides/README.pt-BR.md) | Um teste simples de restauração byte a byte |
+| [Discussões](https://github.com/Neckermen/Neckermen-Research/discussions) | Perguntas, reproduções e resultados negativos |
+
+**In English:** Independent research in lossless compression and audio prediction. [Browse the archive](https://github.com/Neckermen/Neckermen-Research) or [reproduce a study](https://github.com/Neckermen/Neckermen-Research/blob/main/guides/README.md).
