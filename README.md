@@ -9,7 +9,6 @@ Registro o que testei, como reproduzir e onde a ideia não funcionou. O acervo r
 ## Em destaque
 
 <a href="https://github.com/Neckermen/Neckermen-Research"><img width="48%" src="assets/card-archive.svg" alt="Neckermen Research: estudos públicos e instruções de reprodução"></a>
-<a href="https://github.com/Neckermen/Neckermen/blob/main/scripts/README.md"><img width="48%" src="assets/card-profile.svg" alt="Bastidores: código e fontes da animação"></a>
 
 [Autoria e citação](https://github.com/Neckermen/Neckermen-Research/blob/main/AUTHORS.pt-BR.md) · [Como contribuir](https://github.com/Neckermen/Neckermen-Research/blob/main/CONTRIBUTING.pt-BR.md)
 
