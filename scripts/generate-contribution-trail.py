@@ -23,7 +23,7 @@ THEMES = {
                   ink="#4b3646", pill="#fff8ee", edge="#d8bfa6", shot="#fffbe0"),
 }
 HEIGHTS = (0, 10, 18, 28, 40)
-MAX_SHOTS = 24
+MAX_SHOTS = 18
 MID = 'text-anchor="middle"'
 
 class Calendar(HTMLParser):
@@ -68,12 +68,14 @@ def render(cells, first, last, name):
     at = lambda c,r: (left+c*16+(6-r)*5, 101+r*11)
     aims = {int(a): xy for a,xy in json.loads((ART/"mira.json").read_text())["muz"].items()}
     active = sorted(k for k,(_,level) in cells.items() if level)
-    targets = active
-    if len(active) > MAX_SHOTS:          # amostra que sempre inclui o dia mais recente
-        targets = [active[round(i*(len(active)-1)/(MAX_SHOTS-1))] for i in range(MAX_SHOTS)]
+    # Os dias mais antigos levam tiro; os mais recentes, e os que sobrarem, caem na voadora final.
+    targets = active[:len(active)-max(1,len(active)//3)] if active else []
+    if len(targets) > MAX_SHOTS:
+        targets = [targets[round(i*(len(targets)-1)/(MAX_SHOTS-1))] for i in range(MAX_SHOTS)]
+    kicked = [k for k in active if k not in targets]
 
     # 1. Roteiro: correr até perto do alvo, mirar, atirar; no fim, tocar o chapéu e sair.
-    t, x, path, frames, running, shots = 0, -SIZE, [(0,-SIZE)], [], [], []
+    t, x, path, frames, running, shots, lift = 0, -SIZE, [(0,-SIZE)], [], [], [], [(0,0)]
     def run_to(goal):
         nonlocal t, x
         if goal-x < 5: return
@@ -95,10 +97,21 @@ def render(cells, first, last, name):
         frames += [(t,f),(t+.24,f+1),(t+.38,f)]
         shots.append(dict(key=(c,r),level=level,fire=t+.24,hit=t+.33,start=muzzle(a),end=(tx,ty)))
         t += .6
-    frames += [(t,30),(t+.3,31)]; t += 1.25
+    slam, spot = None, (0,0)
+    if kicked:                           # parar, virar para o calendário, saltar e chutar a plataforma
+        goal = min(W-SIZE-8, at(*kicked[-1])[0]-SIZE*.95)
+        run_to(max(x, goal))
+        frames += [(t,30),(t+.22,32),(t+.36,33),(t+.55,34),(t+.8,35),(t+.93,36),(t+1.3,37),(t+1.42,34),(t+1.56,33),(t+1.68,32),(t+1.8,30),(t+1.95,39)]
+        slam = t+1.0
+        lift += [(t+.78,0),(t+.92,-44),(slam,-50),(t+1.28,-46),(t+1.42,0)]
+        path += [(t+.78,x),(slam,x+22),(t+1.28,x+20),(t+1.42,x+8)]
+        x += 8; spot = (x+14+SIZE*.86, 187); t += 3.1
+    else:
+        frames += [(t,30),(t+.3,31)]; t += 1.25
     regrow = t
     run_to(W+10)
     total = max(t, regrow+1.7)+.35
+    lift.append((total,0))
     path.append((total,x))
 
     # 2. Ferramentas de animação (SMIL: a única que funciona dentro de uma imagem no README).
@@ -128,10 +141,10 @@ def render(cells, first, last, name):
 
     el = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="name desc">',
         '<title id="name">Trilha de contribuições</title>',
-        '<desc id="desc">Num deserto em 3D, cada dia ativo do calendário público de Neckermen é uma torre verde. Um pistoleiro corre e derruba as torres a tiros.</desc>',
+        '<desc id="desc">Num deserto em 3D, cada dia ativo do calendário público de Neckermen é uma torre verde. Um pistoleiro derruba as torres a tiros e termina com uma voadora.</desc>',
         '<style>.still{display:none}@media (prefers-reduced-motion:reduce){.motion{display:none}.still{display:inline}}</style>',
         f'<defs><clipPath id="frame"><rect width="{W}" height="{H}" rx="14"/></clipPath><clipPath id="cell"><rect width="{SIZE}" height="{SIZE}"/></clipPath>',
-        f'<image id="sprites" width="{SIZE*8}" height="{SIZE*4}" href="{embed("pistoleiro.webp")}"/>',
+        f'<image id="sprites" width="{SIZE*8}" height="{SIZE*5}" href="{embed("pistoleiro.webp")}"/>',
         '<radialGradient id="flash"><stop stop-color="#fff"/><stop offset=".35" stop-color="#ffe27a"/><stop offset="1" stop-color="#ff7a2f" stop-opacity="0"/></radialGradient>',
         f'<linearGradient id="trace" x1="-46" x2="0" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="{p["shot"]}" stop-opacity="0"/><stop offset="1" stop-color="{p["shot"]}"/></linearGradient>']
     for level in range(1,5):
@@ -140,6 +153,10 @@ def render(cells, first, last, name):
 
     # 3. A plataforma com o calendário: mesmas semanas e dias da grade do GitHub.
     x0,x1,yb,yf = left-9, left+cols*16+4, 86, 174
+    if slam:
+        quake = [(0,"0 0"),(slam,"0 0"),(slam+.04,"3 -9"),(slam+.1,"-3 4"),(slam+.17,"2 -4"),(slam+.25,"-1 2"),(slam+.34,"0 0")]
+        el.append(f'<g>{move("translate",quake)}')
+    else: el.append('<g>')
     el.append(f'<ellipse cx="{W/2}" cy="207" rx="{W/2-8}" ry="13" fill="#1a0b1e" opacity=".32"/>'
         f'<path d="M{n(x0)} {yf}l42 {yb-yf}H{n(x1+42)}L{n(x1)} {yf}z" fill="{p["slab"]}"/><path d="M{n(x0)} {yf}H{n(x1)}v24H{n(x0)}z" fill="{p["lip"]}"/>'
         f'<path d="M{n(x1)} {yf}l42 {yb-yf}v24l-42 {yf-yb}z" fill="{p["side"]}"/>')
@@ -153,15 +170,25 @@ def render(cells, first, last, name):
     el.append('</g>')
 
     # 4. As torres, de trás para a frente. As acertadas somem no tiro e crescem de novo no fim.
-    by_key = {s["key"]: s for s in shots}
+    by_key, rng, stars = {s["key"]: s for s in shots}, random.Random(4), []
     for c,r in sorted(active, key=lambda k:(k[1],k[0])):
         px,py = at(c,r); level = cells[c,r][1]; tower = f'<use href="#t{level}"/>'
-        spot = f'transform="translate({n(px)} {n(py)})"'
-        if (c,r) not in by_key:
-            el.append(f'<g {spot}>{tower}</g>'); continue
-        hit, back = by_key[c,r]["hit"], regrow+.2+.9*c/cols
-        el.append(f'<g {spot} class="still">{tower}</g><g {spot} class="motion"><g>'
+        place = f'transform="translate({n(px)} {n(py)})"'
+        back = regrow+.2+.9*c/cols
+        if (c,r) not in by_key:          # voa para o horizonte, girando e encolhendo
+            go = slam+.03+math.dist((px,py),spot)/850
+            fx, fy, turn, end = (W/2-px)*.3+rng.uniform(-60,60), rng.uniform(-6,16)-py+62, rng.choice((-1,1))*rng.uniform(300,620), go+rng.uniform(.95,1.3)
+            wave = [(0,"0 0"),(go,"0 0")]+[(go+(end-go)*q, f"{n(fx*q)} {n(fy*q-4*78*q*(1-q))}") for q in (.12,.25,.4,.55,.7,.85,1)]+[(end+.01,"0 0")]
+            el.append(f'<g {place} class="still">{tower}</g><g {place} class="motion"><g>{move("translate",wave)}<g>{move("rotate",[(0,"0"),(go,"0"),(end,n(turn)),(end+.01,"0")])}<g>'
+                +move("scale",[(0,"1 1"),(go,"1 1"),(go+.12,"1.25 1.25"),(end,".1 .1"),(end+.01,"1 0"),(back,"1 0"),(back+.2,"1 1.22"),(back+.32,"1 .93"),(back+.42,"1 1")])+tower+'</g></g></g></g>')
+            if len(kicked) <= 24:        # brilho de quem sumiu no horizonte
+                stars.append(f'<g transform="translate({n(px+fx)} {n(py+fy)})" opacity="0">{show(end-.04,end+.32,.2)}<path d="M0-9L1.6-1.6 9 0 1.6 1.6 0 9-1.6 1.6-9 0-1.6-1.6z" fill="#fff6c8"/></g>')
+            continue
+        hit = by_key[c,r]["hit"]
+        el.append(f'<g {place} class="still">{tower}</g><g {place} class="motion"><g>'
             +move("scale",[(0,"1 1"),(hit,"1 1"),(hit+.001,"1 0"),(back,"1 0"),(back+.2,"1 1.22"),(back+.32,"1 .93"),(back+.42,"1 1")])+tower+'</g></g>')
+
+    el += ['</g>', *stars]
 
     # 5. Pistoleiro: poeira, sombra e o quadro certo da folha de desenhos em cada instante.
     top = n(FEET-SIZE*.965)
@@ -173,10 +200,16 @@ def render(cells, first, last, name):
     for a,b in running: gate += [(a,1),(b,0)]
     el.append(f'<g class="still" transform="translate(40 0)">{shadow}'+stage(f'<use href="#sprites" transform="translate({offset(30)})"/>')+'</g>')
     el.append(f'<g class="motion"><g>{move("translate",[(w,n(v)+" 0") for w,v in path])}<g opacity="0">{anim("opacity",gate,"discrete")}{dust}</g>{shadow}'
-        +stage(f'<g><use href="#sprites"/>{move("translate",[(w,offset(f)) for w,f in frames],"discrete")}</g>')+'</g>')
+        +f'<g>{move("translate",[(w,f"0 {v}") for w,v in lift])}'+stage(f'<g><use href="#sprites"/>{move("translate",[(w,offset(f)) for w,f in frames],"discrete")}</g>')+'</g></g>')  # o grupo "motion" segue aberto até o fim do passo 6
+    if slam:                             # impacto da voadora
+        sx, sy = n(spot[0]), n(spot[1])
+        el.append(f'<g class="motion" transform="translate({sx} {sy})"><g opacity="0">{show(slam-.02,slam+.16,.1)}<circle r="34" fill="url(#flash)"/><path d="M0-40L7-11 34-24 13 0 40 13 10 12 6 40-6 13-32 26-13 4-42-8-11-9z" fill="#fff3b0"/></g>')
+        for wait,size in ((0,150),(.09,95)):
+            a = slam+wait
+            el.append(f'<ellipse fill="none" stroke="{p["shot"]}" stroke-width="3.5" opacity="0">{show(a,a+.5,.42)}{anim("rx",[(0,6),(a,6),(a+.5,size)])}{anim("ry",[(0,3),(a,3),(a+.5,size*.36)])}</ellipse>')
+        el.append('</g>')
 
     # 6. Cada tiro: clarão, bala, impacto, cápsula e estilhaços.
-    rng = random.Random(4)
     for s in shots:
         (mx,my),(tx,ty),fire,hit = s["start"],s["end"],s["fire"],s["hit"]
         turn = math.degrees(math.atan2(ty-my,tx-mx))
@@ -199,10 +232,10 @@ def render(cells, first, last, name):
     pill = lambda x,w: f'<rect x="{x}" y="10" width="{w}" height="22" rx="11" fill="{p["pill"]}" opacity=".82"/>'
     text = lambda x,s,extra="": f'<text x="{x}" y="25" {extra}>{s}</text>'
     el.append(f'<g fill="{p["ink"]}" font-family="system-ui,sans-serif" font-size="11.5" font-weight="600">{pill(12,164)}{text(24,f"{first:%d/%m/%Y} a {last:%d/%m/%Y}")}')
-    goal = len(shots); marks = [0]+[s["hit"] for s in shots]
+    goal = len(active); marks = [(0,0)]+[(i+1,s["hit"]) for i,s in enumerate(shots)]+([(goal,slam+.3)] if slam else [])
     el.append(pill(W-122,110)+f'<g class="still">{text(W-67,f"{len(active)} dias ativos",MID)}</g><g class="motion">')
-    for i,begin in enumerate(marks):
-        end = marks[i+1] if i < goal else regrow+.6
+    for step,(i,begin) in enumerate(marks):
+        end = marks[step+1][1] if step+1 < len(marks) else regrow+.6
         points = [(0,1),(end,0),(regrow+.6,1)] if i == 0 and goal else [(0,1)] if i == 0 else [(0,0),(begin,1),(end,0)]
         el.append(f'<g opacity="{int(i==0)}">{anim("opacity",points,"discrete")}{text(W-67,f"Alvos {i}/{goal}",MID)}</g>')
     el.append('</g></g></g>')

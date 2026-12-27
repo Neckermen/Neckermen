@@ -37,7 +37,7 @@ Independent research in mathematics, algorithms and computing. I record what I t
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-trail-dark.svg?v=3d">
-  <img src="assets/contribution-trail-light.svg?v=3d" alt="Num deserto em 3D, cada dia ativo do calendário público de Neckermen é uma torre verde, e um pistoleiro derruba as torres a tiros.">
+  <img src="assets/contribution-trail-light.svg?v=3d" alt="Num deserto em 3D, cada dia ativo do calendário público de Neckermen é uma torre verde, e um pistoleiro derruba as torres a tiros e termina com uma voadora.">
 </picture>
 
 <sub>Cada torre é um dia com contribuição pública; quanto mais alta, mais ativo o dia. Atualiza sozinha algumas vezes por dia.</sub>
