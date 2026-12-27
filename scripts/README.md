@@ -6,9 +6,11 @@ A trilha usa os dias e os níveis de atividade exibidos no [calendário público
 python3 scripts/generate-contribution-trail.py
 ```
 
-As duas imagens têm movimento em SVG (SMIL), sem JavaScript no README. Com a preferência de movimento reduzido, o visitante vê apenas o calendário estático. Os arquivos são um instantâneo e só mudam quando o gerador roda novamente.
+O robô em [trilha.yml](../.github/workflows/trilha.yml) roda isso a cada três horas e só publica quando algo muda. Ele assina como `github-actions[bot]`, para a atualização não contar como contribuição.
 
-**In English:** This is an animated snapshot of the profile's public contribution calendar. It doesn't change GitHub’s native calendar. Run the generator above to refresh the data.
+O movimento é SVG (SMIL), sem JavaScript no README. Com a preferência de movimento reduzido, o visitante vê o calendário parado. O pistoleiro e o deserto foram modelados em three.js: `arte/cena.html` é a cena e `arte/render.py` gera as imagens (precisa de `npm i three@0.170`, Playwright e Pillow, na mesma pasta).
+
+**In English:** A 3D view of the public contribution calendar, redrawn every three hours by a GitHub Actions job that signs as the bot, so it does not count as a contribution. It doesn't change GitHub's native calendar.
 
 [Gerador / Generator](generate-contribution-trail.py) · [Perfil / Profile](https://github.com/Neckermen) · [Exemplo que inspirou a seção / Inspiration](https://github.com/GabrielaZanetti/animacaoCobrinha)
 

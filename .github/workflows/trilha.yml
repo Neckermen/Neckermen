@@ -1,0 +1,37 @@
+name: Atualizar a trilha
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  push:
+    branches: [main]
+    paths: ["scripts/generate-contribution-trail.py", ".github/workflows/trilha.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trilha
+
+jobs:
+  trilha:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Redesenhar a partir do calendário público
+        run: |
+          for espera in 0 20 60; do
+            sleep "$espera"
+            python3 scripts/generate-contribution-trail.py && exit 0
+          done
+          exit 1
+      # O autor é o robô, para a atualização não contar como contribuição de Neckermen.
+      - name: Publicar só se mudou
+        run: |
+          git add assets/contribution-trail-dark.svg assets/contribution-trail-light.svg
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Atualiza a trilha de contribuições"
+          git pull --rebase origin main
+          git push origin HEAD:main

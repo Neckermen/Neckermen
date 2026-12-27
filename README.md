@@ -36,8 +36,8 @@ Independent research in mathematics, algorithms and computing. I record what I t
 ## Trilha de contribuições
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-trail-dark.svg?v=panorama">
-  <img src="assets/contribution-trail-light.svg?v=panorama" alt="Pistoleiro em pixel art acerta células dos dias ativos do calendário público de Neckermen.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-trail-dark.svg?v=3d">
+  <img src="assets/contribution-trail-light.svg?v=3d" alt="Num deserto em 3D, cada dia ativo do calendário público de Neckermen é uma torre verde, e um pistoleiro derruba as torres a tiros.">
 </picture>
 
-<sub>Uma cópia animada dos dias e cores do calendário público. A grade original do GitHub continua abaixo.</sub>
+<sub>Cada torre é um dia com contribuição pública; quanto mais alta, mais ativo o dia. Atualiza sozinha algumas vezes por dia.</sub>
